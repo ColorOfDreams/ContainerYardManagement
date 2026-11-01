@@ -1,7 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { PermissionsService } from './permissions.service';
 import { DatabaseService } from '../database/database.service';
-
+// Hàm test cơ bản xem service có được định nghĩa hay không
+// Sinh ra theo lệnh nest g service permissions --no-spec
 describe('PermissionsService', () => {
   let service: PermissionsService;
 

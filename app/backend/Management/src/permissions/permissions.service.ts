@@ -3,6 +3,7 @@ import { DatabaseService } from '../database/database.service';
 import { CreatePermissionDto } from './dto/create-permission.dto';
 import { UpdatePermissionDto } from './dto/update-permission.dto';
 
+// Câu lệnh SQL để lấy danh sách permission kèm theo số lượng role đang gán permission đó
 const SELECT_WITH_ROLE_COUNT = `
   SELECT p.permission_id, p.code, p.name, p.description, p.created_at,
          COUNT(rp.role_id) AS role_count

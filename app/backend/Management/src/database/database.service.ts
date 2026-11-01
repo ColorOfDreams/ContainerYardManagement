@@ -24,6 +24,7 @@ export class DatabaseService implements OnModuleDestroy {
 
   // query<T> là hàm query SQL chung, nhận vào text (câu lệnh SQL) và params (tham số)
     query<T extends import('pg').QueryResultRow = any>(
+      // text = caa SQL dạng chuỗi tránh SQL injection, params = tham số truyền vào câu lệnh SQL
     text: string,
     params?: unknown[],
   ): Promise<QueryResult<T>> {
