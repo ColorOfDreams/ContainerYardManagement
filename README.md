@@ -33,9 +33,9 @@ flowchart TD
 │   ├── backend/
 │   │   └── Management/   # Management Service (NestJS + pg) — Auth/RBAC, Contract, Warehouse, Vehicle...
 │   └── frontend/
-│       └── Managemnet/   # chưa triển khai
+│       └── Managemnet/   # Giao diện web đơn giản (HTML/JS thuần, không cần build)
 ├── db/init/               # script SQL tạo schema Postgres (management)
-├── docs/                  # tài liệu nội bộ (SRS, ERD, HLD, API spec...), không push công khai
+├── docs/                  # tài liệu nội bộ (SRS, ERD, HLD, API spec, API_Guide.md, kịch bản báo cáo...), không push công khai
 ├── postman/               # collection/environment Postman để test API
 ├── tests/
 ├── docker-compose.yml
@@ -79,6 +79,17 @@ flowchart TD
    | `inspector@example.local` | INSPECTOR |
    | `accountant@example.local` | ACCOUNTANT |
    | `viewer@example.local` | VIEWER |
+
+### Giao diện web
+
+Giao diện đơn giản nằm ở [app/frontend/Managemnet/](app/frontend/Managemnet/) — HTML/CSS/JS thuần, không cần cài đặt hay build. Service đã bật CORS nên có thể mở thẳng `index.html` bằng trình duyệt, hoặc chạy một web server tĩnh bất kỳ:
+
+```bash
+cd app/frontend/Managemnet
+python -m http.server 5500      # rồi mở http://localhost:5500
+```
+
+Đăng nhập bằng `admin2@example.local` / `Passw0rd1` (sau khi chạy `db:seed:fake`). Ô *API server* ở màn hình đăng nhập mặc định là `http://localhost:3001`. Giao diện gồm Tổng quan, Kho, Hợp đồng, Container, Phương tiện, Lô hàng, Lượt lưu bãi (gate-in → kiểm tra → staging → gate-out → close), Hoá đơn/Thanh toán, Di chuyển, Sự cố, Báo cáo (container quá free time, lịch lưu bãi, doanh thu) và quản trị Người dùng / Vai trò / Quyền. Tài liệu API chi tiết: [docs/API_Guide.md](docs/API_Guide.md).
 
 ### Các endpoint chính (Management Service — mặc định cổng `3001`, đổi qua `MANAGEMENT_SERVICE_PORT`)
 

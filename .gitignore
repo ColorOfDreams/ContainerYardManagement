@@ -1,5 +1,4 @@
 # Tài liệu nội bộ — không push công khai (xem README.md mục "Tài liệu nội bộ")
-docs/
 internal-docs/
 
 # Secrets — không bao giờ commit
