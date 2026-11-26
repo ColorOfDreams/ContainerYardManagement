@@ -1001,7 +1001,8 @@ async function paymentsModal(invoice) {
         { t: 'Số tiền', k: 'amount_paid', type: 'money' }, { t: 'Phương thức', k: 'payment_method' },
         { t: 'Ngày trả', k: 'payment_date', type: 'datetime' }, { t: 'Ghi chú', k: 'note' },
       ], payments),
-      current.payment_status === 'Paid' ? null : h('div', null, h('button', { class: 'btn primary', onclick: () => formModal({
+      // replaceChildren biến null thành chuỗi "null", nên dùng spread thay vì ? null
+      ...(current.payment_status === 'Paid' ? [] : [h('div', null, h('button', { class: 'btn primary', onclick: () => formModal({
         title: 'Ghi nhận thanh toán', onDone: load,
         fields: [
           { name: 'amountPaid', label: 'Số tiền', type: 'number', required: true, min: 0.01, value: Number(current.total_amount) - paid },
@@ -1010,7 +1011,7 @@ async function paymentsModal(invoice) {
           { name: 'note', label: 'Ghi chú' },
         ],
         onSubmit: (p) => api('POST', `/invoices/${id}/payments`, p),
-      }) }, '+ Ghi nhận thanh toán')),
+      }) }, '+ Ghi nhận thanh toán'))]),
     );
   }
   await load();
