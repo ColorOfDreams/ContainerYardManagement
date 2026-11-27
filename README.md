@@ -80,6 +80,14 @@ flowchart TD
    | `accountant@example.local` | ACCOUNTANT |
    | `viewer@example.local` | VIEWER |
 
+5. (Tuỳ chọn) Nạp bộ dữ liệu có ID cố định để thử từng API trên Swagger. Tài khoản, ID và nội dung dán sẵn nằm ở [docs/Swagger_Test_Data.md](docs/Swagger_Test_Data.md):
+
+   ```bash
+   docker compose exec management-service npm run db:seed:swagger
+   ```
+
+   Chạy lại lệnh này để đưa bộ dữ liệu test về trạng thái ban đầu.
+
 ### Giao diện web
 
 Giao diện đơn giản nằm ở [app/frontend/Managemnet/](app/frontend/Managemnet/) — HTML/CSS/JS thuần, không cần cài đặt hay build. Service đã bật CORS nên có thể mở thẳng `index.html` bằng trình duyệt, hoặc chạy một web server tĩnh bất kỳ:
